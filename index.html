@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soumya K — Cinematic Freefall Portfolio</title>
+<meta name="description" content="Soumya K, Computer Science Engineering Student, Developer and UI/UX Designer. A cinematic portfolio told in one freefall.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/fall/000.webp">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-locked">
+
+<!-- ============ CINEMATIC LOADER ============ -->
+<div class="loader" id="loader" role="dialog" aria-label="Loading Experience">
+  <div class="loader-shaft"><i id="loadFill"></i></div>
+  <p class="loader-status"><span id="loadPct">0</span>% of the fall loaded</p>
+  <div class="loader-actions">
+    <button class="btn btn--solid" data-enter="sound" data-cursor="Jump">Enter with sound</button>
+    <button class="btn" data-enter="mute" data-cursor="Jump">Enter without sound</button>
+  </div>
+</div>
+
+<!-- ============ NAVIGATION CHROME ============ -->
+<header class="nav">
+  <button class="nav-menu" id="menuBtn" aria-expanded="false" aria-controls="menu" data-cursor="Open">Menu</button>
+  <a class="nav-mark" href="#top" data-jump="top">Soumya K® <em>developer &amp; ui/ux designer</em></a>
+  <div class="nav-right">
+    <button class="nav-sound" id="soundBtn" aria-pressed="false" data-cursor="Listen">
+      <i class="bars" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span>
+    </button>
+    <a class="nav-talk" href="#contact" data-jump="contact">Let's talk</a>
+  </div>
+</header>
+
+<!-- ============ CHAPTER MENU OVERLAY ============ -->
+<nav class="menu" id="menu" aria-hidden="true">
+  <ol class="menu-list">
+    <li><a href="#top" data-jump="story:0" data-img="assets/fall/060.webp"><span>The leap</span></a></li>
+    <li><a href="#top" data-jump="story:.53" data-img="assets/fall/250.webp"><span>The noise</span></a></li>
+    <li><a href="#top" data-jump="story:.77" data-img="assets/fall/440.webp"><span>Rise</span></a></li>
+    <li><a href="#top" data-jump="story:.94" data-img="assets/fall/100.webp"><span>Index &amp; Showcase</span></a></li>
+    <li><a href="#work" data-jump="work" data-img="assets/fall/288.webp"><span>Featured Projects</span></a></li>
+    <li><a href="#more-projects" data-jump="more-projects" data-img="assets/fall/360.webp"><span>More Projects</span></a></li>
+    <li><a href="#about" data-jump="about" data-img="assets/fall/205.webp"><span>About &amp; Education</span></a></li>
+    <li><a href="#experience" data-jump="experience" data-img="assets/fall/180.webp"><span>Experience &amp; Activities</span></a></li>
+    <li><a href="#services" data-jump="services" data-img="assets/portal/150.webp"><span>Skills &amp; Domains</span></a></li>
+    <li><a href="#portal" data-jump="portal" data-img="assets/portal/072.webp"><span>The portal</span></a></li>
+    <li><a href="#contact" data-jump="contact" data-img="assets/portal/228.webp"><span>Contact</span></a></li>
+  </ol>
+  <div class="menu-preview" aria-hidden="true"><img alt="" src="assets/fall/060.webp"></div>
+  <p class="menu-foot">Press Esc to close</p>
+</nav>
+
+<!-- ============ HEADS-UP DISPLAY (HUD) ============ -->
+<div class="hud" aria-hidden="true">
+  <div class="hud-chapter"><span class="hud-num">01</span><span class="hud-name">The leap</span></div>
+  <div class="hud-bar"><i></i></div>
+  <div class="hud-read">Altitude 12 400 m</div>
+</div>
+
+<!-- ============ CURSOR & GRAIN ============ -->
+<div class="cursor" aria-hidden="true"><i class="cursor-dot"></i><i class="cursor-ring"><span></span></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main id="top">
+
+  <!-- =========================================================
+       CHAPTER 1-5: STORY (Fall → Impact → Noise → Rise → Index)
+       ========================================================= -->
+  <section class="story" id="story" aria-label="Cinematic Freefall Journey">
+    <div class="stage">
+      <div class="stage-inner">
+        <canvas class="ambient" id="ambient" aria-hidden="true"></canvas>
+
+        <div class="world world--back" aria-hidden="true"><div class="cam"></div></div>
+
+        <div class="index-name" aria-hidden="true">Soumya K</div>
+
+        <div class="film" id="film">
+          <canvas id="filmCanvas" aria-label="A figure falls through golden light, crashes past the noise, and stands up radiant"></canvas>
+        </div>
+        <div class="vignette" aria-hidden="true"></div>
+
+        <!-- 3D Perspective Floating Index Gallery -->
+        <div class="index-tiles" id="tiles">
+          <button class="tile" data-go="0" data-cursor="View" data-x="-.30" data-y="-.25" data-s=".24" data-ar="1.2" data-z="-120" data-d="0">
+            <img src="assets/fall/060.webp" alt="">
+            <span class="tile-cap">CONVERA — Complaint Dashboard</span>
+          </button>
+          <button class="tile" data-go="1" data-cursor="View" data-x=".30" data-y="-.26" data-s=".18" data-ar=".82" data-z="-60" data-d=".08">
+            <img src="assets/fall/205.webp" alt="">
+            <span class="tile-cap">ResuMatch AI — ATS Analyzer</span>
+          </button>
+          <button class="tile" data-go="2" data-cursor="View" data-x="-.33" data-y=".18" data-s=".12" data-ar="1" data-z="40" data-d=".18">
+            <img src="assets/portal/228.webp" alt="" style="object-position:50% 30%">
+            <span class="tile-cap">NEXORA — Voice Impersonation AI</span>
+          </button>
+          <button class="tile" data-go="3" data-cursor="View" data-x=".31" data-y=".19" data-s=".19" data-ar="1" data-z="-20" data-d=".12">
+            <img src="assets/fall/288.webp" alt="">
+            <span class="tile-cap">NetWatch — Network Security</span>
+          </button>
+          <button class="tile tile--gen gen-sun" data-go="more-projects" data-cursor="View" data-x="-.07" data-y="-.43" data-s=".11" data-ar="1.3" data-z="-260" data-d=".26">
+            <span class="tile-cap">BorderPulse — YOLO Border AI</span>
+          </button>
+          <button class="tile" data-go="more-projects" data-cursor="View" data-x=".06" data-y=".43" data-s=".13" data-ar="1" data-z="-200" data-d=".3">
+            <img src="assets/fall/360.webp" alt="" style="object-position:50% 45%">
+            <span class="tile-cap">VYRA — Creative Frontend</span>
+          </button>
+          <button class="tile is-mono" data-go="experience" data-cursor="View" data-x="-.46" data-y="-.02" data-s=".15" data-ar=".75" data-z="-320" data-d=".22">
+            <img src="assets/fall/250.webp" alt="">
+            <span class="tile-cap">SIH 2026 — NEXORA</span>
+          </button>
+          <button class="tile" data-go="experience" data-cursor="View" data-x=".47" data-y="-.03" data-s=".13" data-ar=".7" data-z="-280" data-d=".34">
+            <img src="assets/portal/036.webp" alt="">
+            <span class="tile-cap">QCIC — Design Lead</span>
+          </button>
+          <button class="tile tile--gen gen-type" data-go="about" data-cursor="View" data-x="-.20" data-y=".41" data-s=".10" data-ar=".8" data-z="-160" data-d=".38">
+            <b>SK</b><span class="tile-cap">B.E. CSE — SVCE '28</span>
+          </button>
+          <button class="tile is-iris" data-go="contact" data-cursor="View" data-x=".19" data-y="-.42" data-s=".10" data-ar="1" data-z="-220" data-d=".42">
+            <img src="assets/portal/150.webp" alt="">
+            <span class="tile-cap">Let's Connect</span>
+          </button>
+        </div>
+
+        <div class="world world--front" aria-hidden="true"><div class="cam"></div></div>
+        <div class="world world--ui"><div class="cam"></div></div>
+
+        <!-- 3D Assembly Text -->
+        <div class="rise" aria-hidden="true"><span>R</span><span>I</span><span>S</span><span>E</span></div>
+        <div class="shock" aria-hidden="true"></div>
+
+        <!-- Hero Section -->
+        <div class="hero" id="hero">
+          <p class="hero-intro">Computer Science Engineering Student, Developer &amp; UI/UX Designer.<br>This portfolio starts with a fall.</p>
+          <h1 class="hero-name" aria-label="Soumya K">
+            <span class="hn">S</span><span class="hn">O</span><span class="hn">U</span><span class="hn">M</span><span class="hn">Y</span><span class="hn">A</span>
+            <span class="hn sp"> </span>
+            <span class="hn">K</span>
+          </h1>
+          <div class="hero-foot">
+            <button class="hero-cue" data-jump="story:.2" data-cursor="Fall"><span>Scroll to let go</span><i></i></button>
+            <button class="hero-skip" data-jump="work">Skip to projects</button>
+          </div>
+        </div>
+
+        <!-- Hard Cut Flash & Shockwave -->
+        <div class="flash" aria-hidden="true"><b>Impact</b></div>
+        <div class="flash flash--ember" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CHAPTER 6: FEATURED PROJECTS (3D Stacked Receding Screens)
+       ========================================================= -->
+  <section class="work" id="work" aria-label="Featured Projects">
+    <div class="work-stage">
+
+      <!-- Case 1: CONVERA -->
+      <article class="screen" style="--c:var(--molten)">
+        <header class="screen-bar"><span>Featured Work</span><span>CONVERA</span><span>Case 1 of 4</span></header>
+        <div class="screen-title" aria-hidden="true"><span>CONVERA&nbsp; CONVERA&nbsp; CONVERA&nbsp;</span></div>
+        <div class="disc">
+          <svg class="disc-ring" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="ring0" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs>
+            <text><textPath href="#ring0" textLength="548" lengthAdjust="spacing">CONVERA — Institution Complaint Monitoring &amp; Overlap Dashboard — React &amp; Supabase —</textPath></text>
+          </svg>
+          <div class="disc-face"><img src="assets/fall/090.webp" alt="CONVERA Dashboard Interface Visual"></div>
+        </div>
+        <div class="screen-meta">
+          <h3>CONVERA</h3>
+          <p>Integrated Institution Complaint Monitoring and Overlap Dashboard designed to streamline grievance resolution, eliminate duplicate reports, and surface actionable administrative insights.</p>
+          <dl>
+            <dt>Stack</dt><dd>React, TypeScript, Vite, Supabase, PostgreSQL</dd>
+            <dt>Role</dt><dd>Full-Stack Developer &amp; UI/UX</dd>
+            <dt>Type</dt><dd>Web Platform</dd>
+          </dl>
+        </div>
+        <div class="screen-actions">
+          <a class="screen-cta magnet" href="https://github.com/kusoumya2006-netizen/CONVERA-" target="_blank" rel="noopener" data-cursor="Code">GitHub Repository</a>
+          <a class="screen-cta magnet" href="#contact" data-jump="contact" data-cursor="Talk">Inquire</a>
+        </div>
+        <span class="screen-mark" aria-hidden="true">01 / 04</span>
+      </article>
+
+      <!-- Case 2: ResuMatch AI -->
+      <article class="screen" style="--c:var(--ember)">
+        <header class="screen-bar"><span>Featured Work</span><span>ResuMatch AI</span><span>Case 2 of 4</span></header>
+        <div class="screen-title" aria-hidden="true"><span>ResuMatch&nbsp; ResuMatch&nbsp;</span></div>
+        <div class="disc">
+          <svg class="disc-ring" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="ring1" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs>
+            <text><textPath href="#ring1" textLength="548" lengthAdjust="spacing">ResuMatch AI — ATS Resume Analyzer &amp; Job Description Matcher — Live on Vercel —</textPath></text>
+          </svg>
+          <div class="disc-face"><img src="assets/fall/290.webp" alt="ResuMatch AI Analyzer Visual"></div>
+        </div>
+        <div class="screen-meta">
+          <h3>ResuMatch AI</h3>
+          <p>AI-powered ATS Resume Analyzer evaluating candidate resumes against job descriptions, calculating compatibility scores, identifying missing keywords, and providing actionable resume tailoring feedback.</p>
+          <dl>
+            <dt>Stack</dt><dd>AI/NLP, React, TypeScript, Vercel</dd>
+            <dt>Role</dt><dd>Creator &amp; Full-Stack Developer</dd>
+            <dt>Status</dt><dd>Live Application</dd>
+          </dl>
+        </div>
+        <div class="screen-actions">
+          <a class="screen-cta magnet" href="https://resu-match-ai-delta.vercel.app/" target="_blank" rel="noopener" data-cursor="Live">Live Demo</a>
+          <a class="screen-cta magnet" href="https://github.com/kusoumya2006-netizen/ResuMatchAI" target="_blank" rel="noopener" data-cursor="Code">GitHub</a>
+        </div>
+        <span class="screen-mark" aria-hidden="true">02 / 04</span>
+      </article>
+
+      <!-- Case 3: NEXORA -->
+      <article class="screen" style="--c:var(--bone)">
+        <header class="screen-bar"><span>Featured Work</span><span>NEXORA</span><span>Case 3 of 4</span></header>
+        <div class="screen-title" aria-hidden="true"><span>NEXORA&nbsp; NEXORA&nbsp; NEXORA&nbsp;</span></div>
+        <div class="disc is-mono">
+          <svg class="disc-ring" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="ring2" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs>
+            <text><textPath href="#ring2" textLength="548" lengthAdjust="spacing">NEXORA — Voice Cloning Impersonation Detection &amp; Prevention — SIH 2026 —</textPath></text>
+          </svg>
+          <div class="disc-face"><img src="assets/fall/236.webp" alt="NEXORA Detection Visual"></div>
+        </div>
+        <div class="screen-meta">
+          <h3>NEXORA</h3>
+          <p>AI-powered voice cloning impersonation detection and prevention system built for Smart India Hackathon 2026. Features real-time conversation analysis, contextual risk detection, and multimodal risk scoring.</p>
+          <dl>
+            <dt>Stack</dt><dd>Python, AI/ML, Speech Analysis, Audio Forensics</dd>
+            <dt>Role</dt><dd>AI &amp; System Architecture</dd>
+            <dt>Event</dt><dd>Smart India Hackathon 2026</dd>
+          </dl>
+        </div>
+        <div class="screen-actions">
+          <a class="screen-cta magnet" href="#contact" data-jump="contact" data-cursor="Talk">Discuss Research</a>
+        </div>
+        <span class="screen-mark" aria-hidden="true">03 / 04</span>
+      </article>
+
+      <!-- Case 4: NetWatch -->
+      <article class="screen" style="--c:var(--iris)">
+        <header class="screen-bar"><span>Featured Work</span><span>NetWatch</span><span>Case 4 of 4</span></header>
+        <div class="screen-title" aria-hidden="true"><span>NetWatch&nbsp; NetWatch&nbsp; NetWatch&nbsp;</span></div>
+        <div class="disc">
+          <svg class="disc-ring" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="ring3" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs>
+            <text><textPath href="#ring3" textLength="548" lengthAdjust="spacing">NetWatch — Network Monitoring &amp; Security-Focused Application —</textPath></text>
+          </svg>
+          <div class="disc-face"><img src="assets/portal/072.webp" alt="NetWatch Application Visual"></div>
+        </div>
+        <div class="screen-meta">
+          <h3>NetWatch</h3>
+          <p>Network monitoring and security-focused application engineered to track packet flows, monitor active host nodes, detect anomalies, and safeguard communication integrity.</p>
+          <dl>
+            <dt>Stack</dt><dd>Python, Networking, Security Protocols</dd>
+            <dt>Role</dt><dd>Security Developer</dd>
+            <dt>Code</dt><dd>Open Source</dd>
+          </dl>
+        </div>
+        <div class="screen-actions">
+          <a class="screen-cta magnet" href="https://github.com/kusoumya2006-netizen/netwatch_new" target="_blank" rel="noopener" data-cursor="Code">GitHub Repository</a>
+          <a class="screen-cta magnet" href="#contact" data-jump="contact" data-cursor="Talk">Inquire</a>
+        </div>
+        <span class="screen-mark" aria-hidden="true">04 / 04</span>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MORE PROJECTS (VYRA & BorderPulse)
+       ========================================================= -->
+  <section class="more-projects" id="more-projects" aria-label="Additional Projects">
+    <h2 class="more-head">Creative &amp; Embedded Projects</h2>
+    <div class="project-cards">
+
+      <div class="pcard">
+        <div>
+          <h3>VYRA</h3>
+          <p>Creative frontend experience exploring modern design principles, fluid micro-interactions, responsive typography, and immersive user experiences.</p>
+        </div>
+        <div>
+          <div class="pcard-stack">
+            <span class="pcard-tag">React</span>
+            <span class="pcard-tag">CSS3</span>
+            <span class="pcard-tag">JavaScript</span>
+            <span class="pcard-tag">UI/UX</span>
+          </div>
+          <br>
+          <a class="pcard-link" href="https://github.com/kusoumya2006-netizen/VYRA" target="_blank" rel="noopener" data-cursor="Code">View on GitHub →</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div>
+          <h3>BorderPulse</h3>
+          <p>AI-powered border monitoring concept uniting YOLO computer vision, Python, FastAPI, Supabase, and ESP32 simulated sensors for proactive perimeter threat detection.</p>
+        </div>
+        <div>
+          <div class="pcard-stack">
+            <span class="pcard-tag">YOLO</span>
+            <span class="pcard-tag">Python</span>
+            <span class="pcard-tag">FastAPI</span>
+            <span class="pcard-tag">Supabase</span>
+            <span class="pcard-tag">ESP32</span>
+          </div>
+          <br>
+          <span class="pcard-link" style="color:var(--ash)">AI Concept &amp; Prototype</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CHAPTER 7: ABOUT ME & EDUCATION
+       ========================================================= -->
+  <section class="about" id="about" aria-label="About Me and Education">
+    <p class="manifesto" id="manifesto">
+      I design and build for the moment after the fall, when everything is noise and one idea refuses to stay down. Exploring the intersection of artificial intelligence, full-stack engineering, and cinematic UI/UX design.
+    </p>
+
+    <div class="about-cols">
+      <p>Computer Science and Engineering student at Sri Venkateswara College of Engineering (Class of 2028). Passionate about turning complex systems into intuitive, human, and visually compelling digital experiences.</p>
+      <p>Driven by full-stack development, AI applications, creative technology, photography, and visual storytelling. Balancing rigorous technical logic with thoughtful design craft.</p>
+    </div>
+
+    <!-- Education & Core Profile -->
+    <div class="edu-strip" aria-label="Education and Academic Background">
+      <div class="edu-box">
+        <span class="edu-title">B.E. Computer Science &amp; Engineering</span>
+        <span class="edu-sub">Sri Venkateswara College of Engineering</span>
+        <span class="edu-lbl">Expected Graduation: 2028</span>
+      </div>
+      <div class="edu-box">
+        <span class="edu-title">Core Focus Areas</span>
+        <span class="edu-sub">AI &amp; Full-Stack Development</span>
+        <span class="edu-lbl">UI/UX &amp; Creative Technology</span>
+      </div>
+      <div class="edu-box">
+        <span class="edu-title">Creative Passions</span>
+        <span class="edu-sub">Photography &amp; Visual Storytelling</span>
+        <span class="edu-lbl">Interactive Web Experiences</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dual-Direction Scroll-Driven Technology Marquee -->
+  <div class="marquee" aria-label="Technical Skills Arsenal">
+    <div class="marquee-row" data-dir="-1">
+      <div class="marquee-track">
+        <span>Python</span><span class="o">C &amp; C++</span><span>Java</span><span class="o">TypeScript</span><span>JavaScript</span><span class="o">React</span><span>FastAPI</span><span class="o">Tailwind CSS</span>
+      </div>
+    </div>
+    <div class="marquee-row" data-dir="1">
+      <div class="marquee-track">
+        <span class="o">Supabase</span><span>Firebase</span><span class="o">SQL</span><span>MySQL</span><span class="o">Figma</span><span>Git</span><span class="o">GitHub</span><span>HTML &amp; CSS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CHAPTER 8: EXPERIENCE & ACTIVITIES
+       ========================================================= -->
+  <section class="experience" id="experience" aria-label="Experience & Activities">
+    <h2 class="exp-head">Experience &amp; Leadership Activities</h2>
+    <ul class="exp-list">
+      <li class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-period">Internship</p>
+          <span class="exp-badge">Software</span>
+        </div>
+        <div class="exp-role">
+          <h3>Sivasakthi Software Services</h3>
+          <h4>Software Internship</h4>
+        </div>
+        <div class="exp-desc">
+          <p>Gained hands-on software development experience, collaborating on software components, debugging workflows, and building real-world application features.</p>
+        </div>
+      </li>
+
+      <li class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-period">Leadership</p>
+          <span class="exp-badge">Design</span>
+        </div>
+        <div class="exp-role">
+          <h3>QCIC</h3>
+          <h4>Design Lead</h4>
+        </div>
+        <div class="exp-desc">
+          <p>Spearheaded design initiatives, establishing visual identities, directing UI/UX workflows, and guiding the design team across creative deliverables.</p>
+        </div>
+      </li>
+
+      <li class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-period">Member</p>
+          <span class="exp-badge">Creative</span>
+        </div>
+        <div class="exp-role">
+          <h3>CyberNova</h3>
+          <h4>Design Team Member</h4>
+        </div>
+        <div class="exp-desc">
+          <p>Contributed to creative design assets, event visual media, and community branding for technology initiatives and club events.</p>
+        </div>
+      </li>
+
+      <li class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-period">Hackathon</p>
+          <span class="exp-badge">AI / Security</span>
+        </div>
+        <div class="exp-role">
+          <h3>Smart India Hackathon 2026</h3>
+          <h4>NEXORA Project Participation</h4>
+        </div>
+        <div class="exp-desc">
+          <p>Participated with the NEXORA project, developing an AI system for voice cloning impersonation detection, contextual conversation analysis, and multimodal risk mitigation.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- =========================================================
+       CHAPTER 9: SKILLS & DOMAINS
+       ========================================================= -->
+  <section class="services" id="services" aria-label="Skills & Capabilities">
+    <h2 class="services-head">Technical Skills &amp; Domains</h2>
+    <ul class="svc-list">
+      <li class="svc" data-img="assets/fall/090.webp" data-cursor="Inspect">
+        <a href="#contact" data-jump="contact">
+          <span class="svc-name">Artificial Intelligence</span>
+          <span class="svc-desc">Computer vision (YOLO), audio voice cloning detection, conversation contextual analysis, and ATS matching algorithms.</span>
+        </a>
+      </li>
+      <li class="svc" data-img="assets/fall/288.webp" data-cursor="Inspect">
+        <a href="#contact" data-jump="contact">
+          <span class="svc-name">Full-Stack Development</span>
+          <span class="svc-desc">React, TypeScript, JavaScript, Vite, FastAPI, Python, HTML5, CSS3, and modern Tailwind CSS design.</span>
+        </a>
+      </li>
+      <li class="svc" data-img="assets/fall/205.webp" data-cursor="Inspect">
+        <a href="#contact" data-jump="contact">
+          <span class="svc-name">UI/UX &amp; Prototyping</span>
+          <span class="svc-desc">Figma wireframing, high-fidelity design systems, user flows, accessibility, micro-interactions, and visual storytelling.</span>
+        </a>
+      </li>
+      <li class="svc" data-img="assets/portal/120.webp" data-cursor="Inspect">
+        <a href="#contact" data-jump="contact">
+          <span class="svc-name">Databases &amp; Cloud</span>
+          <span class="svc-desc">SQL, MySQL, PostgreSQL, Supabase real-time databases and authentication, Firebase, and REST API integration.</span>
+        </a>
+      </li>
+      <li class="svc" data-img="assets/fall/440.webp" data-cursor="Inspect">
+        <a href="#contact" data-jump="contact">
+          <span class="svc-name">Programming &amp; Tools</span>
+          <span class="svc-desc">Python, C, C++, Java, Git version control, GitHub workflows, Linux command-line, and responsive web architecture.</span>
+        </a>
+      </li>
+    </ul>
+    <div class="svc-preview" aria-hidden="true"><img alt="" src="assets/fall/090.webp"></div>
+  </section>
+
+  <!-- =========================================================
+       CHAPTER 10: THE PORTAL (Walk-Out & Closing CTA)
+       ========================================================= -->
+  <section class="portal" id="portal" aria-label="Portal Walk-Through">
+    <div class="portal-stage">
+      <canvas id="portalCanvas" aria-label="A figure walks steadily out of a radiant doorway in the sky"></canvas>
+      <div class="tunnel" aria-hidden="true"><div class="tunnel-cam"></div></div>
+      <div class="portal-shade" aria-hidden="true"></div>
+      <p class="portal-line" data-w=".02,.2">Every ambitious idea begins with curiosity.</p>
+      <p class="portal-line" data-w=".22,.44">Some doors only open when you build them yourself.</p>
+      <p class="portal-line" data-w=".48,.72">This is where we connect.</p>
+      <div class="portal-cta">
+        <h2>Let's build something that refuses to stay down.</h2>
+        <div class="portal-actions">
+          <a class="btn btn--solid magnet" href="mailto:kusoumya2006@gmail.com?subject=Hello%20Soumya%20K" data-cursor="Write">Start a Conversation</a>
+          <button class="btn magnet" id="copyEmail" data-email="kusoumya2006@gmail.com" data-cursor="Copy">Copy Email</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CHAPTER 11: CONTACT & LANDING TERMINAL
+       ========================================================= -->
+  <footer class="contact" id="contact">
+    <p class="contact-kicker">Open for developer internships, collaborative projects &amp; creative opportunities.</p>
+    <a class="contact-mail magnet" href="mailto:kusoumya2006@gmail.com" data-cursor="Write">kusoumya2006@gmail.com</a>
+    <div class="contact-grid">
+      <ul class="contact-social">
+        <li><a href="https://github.com/kusoumya2006-netizen" target="_blank" rel="noopener" data-cursor="Open">GitHub</a></li>
+        <li><a href="https://resu-match-ai-delta.vercel.app/" target="_blank" rel="noopener" data-cursor="Open">ResuMatch AI</a></li>
+        <li><a href="https://linkedin.com/" target="_blank" rel="noopener" data-cursor="Open">LinkedIn</a></li>
+        <li><a href="mailto:kusoumya2006@gmail.com" data-cursor="Open">Email</a></li>
+      </ul>
+      <p class="contact-time">IST, <span id="clock">--:--</span><br>Replies within a day</p>
+      <button class="contact-again magnet" data-jump="top" data-cursor="Again">Fall again <span aria-hidden="true">↑</span></button>
+    </div>
+    <p class="contact-legal">© 2026 Soumya K. Crafted with cinematic gravity.</p>
+  </footer>
+
+</main>
+
+<!-- Local Lenis library -->
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
