@@ -556,3 +556,109 @@ html.has-cursor .cursor { display: block; }
 }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+
+/* ================= MORE WORK ================= */
+.more-work {
+  position: relative;
+  z-index: 4;
+  padding: 120px var(--pad) 90px;
+  background: #07070a;
+}
+.more-work-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.more-work-header {
+  margin-bottom: 46px;
+}
+.sec-kicker {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 12px;
+}
+.sec-title {
+  font-family: var(--f-disp);
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: #fff;
+}
+.more-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px;
+}
+.more-card {
+  background: #0d0d12;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  transition: transform .3s ease, border-color .3s ease;
+}
+.more-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(230,161,59,0.3);
+}
+.more-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+.more-num {
+  font-family: var(--f-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+.more-tag {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.05);
+  color: #ccc;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.more-card h3 {
+  font-family: var(--f-disp);
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: #fff;
+}
+.more-card p {
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  flex: 1;
+}
+.more-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+}
+.more-tech li {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--amber);
+  background: rgba(230,161,59,0.08);
+  border: 1px solid rgba(230,161,59,0.18);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+.more-actions {
+  display: flex;
+  gap: 12px;
+}
