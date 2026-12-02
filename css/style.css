@@ -662,3 +662,57 @@ html.has-cursor .cursor { display: block; }
   display: flex;
   gap: 12px;
 }
+
+ 
+/* Portfolio V1 preloader — aligned with index.html markup */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  color: var(--bone);
+  background: #060608;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1s cubic-bezier(.7,0,.2,1), visibility 0s linear 1s;
+}
+.preloader-inner {
+  width: min(520px, 100%);
+  display: grid;
+  gap: 18px;
+}
+.preloader-mark {
+  font-family: var(--serif);
+  font-size: clamp(34px, 6vw, 64px);
+  letter-spacing: -.06em;
+}
+.preloader-bar {
+  width: 100%;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(239,231,218,.2);
+}
+.preloader-fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--molten), #fff3d6);
+  box-shadow: 0 0 18px var(--molten);
+  transition: width .2s linear;
+}
+.preloader-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--ash);
+  font: 600 10px/1.4 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.preloader.is-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
