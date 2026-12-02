@@ -187,8 +187,8 @@
     }
   }
 
-  const fall = new Seq('assets/fall', FALL_N);
-  const portal = new Seq('assets/portal', PORTAL_N);
+  const fall = new Seq('/fall', FALL_N);
+  const portal = new Seq('/portal', PORTAL_N);
   const filmFall = new Film($('#filmCanvas'), fall, 0.5, 0.5, 1.75);
   const filmPortal = new Film($('#portalCanvas'), portal, 0.5, 0.45, 1.5);
   const ambient = new Ambient($('#ambient'));
@@ -1020,9 +1020,9 @@
     html.classList.toggle('menu-open', open);
     if (menuBtn) menuBtn.setAttribute('aria-expanded', String(open));
     if (menu) menu.setAttribute('aria-hidden', String(!open));
-    const menuLabel = $('.nav-toggle-text', menuBtn);
+    const menuLabel = menuBtn ? $('.nav-toggle-text', menuBtn) : null;
     if (menuLabel) menuLabel.textContent = open ? 'Close' : 'Index';
-    menuBtn.setAttribute('aria-label', open ? 'Close Chapter Index' : 'Open Chapter Index');
+    if (menuBtn) menuBtn.setAttribute('aria-label', open ? 'Close Chapter Index' : 'Open Chapter Index');
     if (lenis && S.entered) open ? lenis.stop() : lenis.start();
   }
   if (menuBtn && menu) menuBtn.addEventListener('click', () => setMenu(!html.classList.contains('menu-open')));
@@ -1124,15 +1124,25 @@
     b.addEventListener('click', () => enter(b.dataset.enter === 'sound'));
   });
 
+  // Never trap visitors behind the preloader if a frame request stalls.
+  const loaderRescue = setTimeout(() => {
+    console.warn('Frame preload exceeded 10 seconds; entering with available frames.');
+    enter(false);
+  }, 10000);
+
   fall.load(8, (r) => {
     const v = Math.round(r * 100);
     if (loadPct) loadPct.textContent = `${v}%`;
     if (loadFill) loadFill.style.width = `${v}%`;
   }).then(() => {
-    portal.load(3);
+    clearTimeout(loaderRescue);
+    portal.load(3).catch((error) => {
+      console.warn('Portal frames could not be loaded:', error);
+    });
     if (loader) loader.classList.add('is-ready');
     setTimeout(() => enter(false), 450);
   }).catch((error) => {
+    clearTimeout(loaderRescue);
     console.error('Cinematic frame loading failed:', error);
     setTimeout(() => enter(false), 450);
   });
