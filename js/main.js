@@ -1013,22 +1013,24 @@
 
   // ---------- Menu & Jump Navigation ----------
   const menu = $('#menu');
-  const menuBtn = $('#menuBtn');
+  const menuBtn = $('#menuToggle');
   const menuImg = $('.menu-preview img');
 
   function setMenu(open) {
     html.classList.toggle('menu-open', open);
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menu.setAttribute('aria-hidden', String(!open));
-    menuBtn.textContent = open ? 'Close' : 'Menu';
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', String(open));
+    if (menu) menu.setAttribute('aria-hidden', String(!open));
+    const menuLabel = $('.nav-toggle-text', menuBtn);
+    if (menuLabel) menuLabel.textContent = open ? 'Close' : 'Index';
+    menuBtn.setAttribute('aria-label', open ? 'Close Chapter Index' : 'Open Chapter Index');
     if (lenis && S.entered) open ? lenis.stop() : lenis.start();
   }
-  menuBtn.addEventListener('click', () => setMenu(!html.classList.contains('menu-open')));
+  if (menuBtn && menu) menuBtn.addEventListener('click', () => setMenu(!html.classList.contains('menu-open')));
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && html.classList.contains('menu-open')) setMenu(false);
   });
   $$('.menu-list a').forEach((a) => {
-    a.addEventListener('pointerenter', () => { menuImg.src = a.dataset.img; });
+    a.addEventListener('pointerenter', () => { if (menuImg) menuImg.src = a.dataset.img; });
   });
 
   function targetY(key) {
@@ -1101,33 +1103,38 @@
   setInterval(tick, 15000);
 
   // ---------- Loader & Entrance ----------
-  const loader = $('#loader');
-  const loadPct = $('#loadPct'), loadFill = $('#loadFill');
-  $$('.hn').forEach((el, i) => { el.style.transitionDelay = `${0.25 + i * 0.055}s`; });
+  const loader = $('#preloader');
+  const loadPct = $('#prePct');
+  const loadFill = $('#preFill');
 
-  function enter(withSound) {
+  function enter(withSound = false) {
     if (S.entered) return;
     S.entered = true;
     if (withSound) Sound.set(true);
-    loader.classList.add('is-out');
+    if (loader) loader.classList.add('is-out');
     document.body.classList.remove('is-locked');
+    html.classList.remove('is-loading');
     html.classList.add('is-entered');
     if (lenis) lenis.start();
     measure();
-    setTimeout(() => loader.remove(), 1300);
+    setTimeout(() => loader?.remove(), 1200);
   }
 
-  $$('[data-enter]').forEach((b) => b.addEventListener('click', () => enter(b.dataset.enter === 'sound')));
+  $$('[data-enter]').forEach((b) => {
+    b.addEventListener('click', () => enter(b.dataset.enter === 'sound'));
+  });
 
   fall.load(8, (r) => {
     const v = Math.round(r * 100);
-    loadPct.textContent = v;
-    loadFill.style.height = v + '%';
+    if (loadPct) loadPct.textContent = `${v}%`;
+    if (loadFill) loadFill.style.width = `${v}%`;
   }).then(() => {
     portal.load(3);
-    loader.classList.add('is-ready');
-    const first = $('[data-enter="sound"]');
-    if (first && !S.entered) first.focus({ preventScroll: true });
+    if (loader) loader.classList.add('is-ready');
+    setTimeout(() => enter(false), 450);
+  }).catch((error) => {
+    console.error('Cinematic frame loading failed:', error);
+    setTimeout(() => enter(false), 450);
   });
 
   // ---------- Main Animation Loop ----------
